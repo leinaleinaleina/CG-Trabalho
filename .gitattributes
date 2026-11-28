@@ -1,3 +1,4 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+Assets/MaleFigure/Materials/MaleFigure_Albedo.png filter=lfs diff=lfs merge=lfs -text
 Assets/AssetsStore/MaleFigure/Materials/MaleFigure_Albedo.png filter=lfs diff=lfs merge=lfs -text
