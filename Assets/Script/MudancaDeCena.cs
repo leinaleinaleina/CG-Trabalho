@@ -1,24 +1,22 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Unity.XR.CoreUtils;
 
 public class MudancaDeCena : MonoBehaviour
 {
-    [Header("Configurações da Cena")]
-    [Tooltip("Nome exato da cena para onde o jogador vai ser teleportado")]
-    public string nomeDaProximaCena;
+    [Tooltip("Nome exato da cena a carregar (precisa estar no Build Settings)")]
+    public string nomeDaCena;
 
-    private void OnTriggerEnter(Collider other)
+    bool carregando = false;
+
+    void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
-        {
-            if (!string.IsNullOrEmpty(nomeDaProximaCena))
-            {
-                SceneManager.LoadScene(nomeDaProximaCena);
-            }
-            else
-            {
-                Debug.LogWarning("O nome da próxima cena não foi definido no Inspector da pirâmide!");
-            }
-        }
+        if (carregando) return;
+
+        // Só reage se quem encostou faz parte do XR Origin (corpo ou mãos)
+        if (other.GetComponentInParent<XROrigin>() == null) return;
+
+        carregando = true;
+        SceneManager.LoadScene(nomeDaCena);
     }
 }

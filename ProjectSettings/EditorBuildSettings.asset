@@ -6,9 +6,11 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
+    path: Assets/Scenes/egito_rv.unity
     guid: 9fc0d4010bbf28b4594072e72b8655ab
   - enabled: 1
-    path: Assets/Scenes/New Scene.unity
+    path: Assets/Scenes/desktop/estatuas.unity
     guid: c2049c0f3b5fc0943be3f67585a1604c
-  m_configObjects: {}
+  m_configObjects:
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 67bb5c393c4a2d54a9e8e842683fc66a, type: 2}
+    com.unity.xr.openxr.settings4: {fileID: 11400000, guid: affd050ba4868ff4fa05135a2272c9a1, type: 2}
